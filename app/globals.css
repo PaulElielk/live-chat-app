@@ -1,26 +1,239 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================================
+ * DESIGN SYSTEM — Dark theme with indigo/violet accents
+ * ============================================================================
+ *
+ * Uses Tailwind CSS v4's @theme inline directive to define custom design tokens.
+ * These tokens are available as Tailwind utilities (e.g., bg-surface, text-muted).
+ *
+ * Color philosophy:
+ * - Dark backgrounds with subtle layering (surface < surface-hover < surface-active)
+ * - Indigo/violet as the primary accent for interactive elements
+ * - Green/amber/red for status indicators (online/away/busy)
+ * ============================================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* ── Fonts ─────────────────────────────────────────────────────────────── */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* ── Background layers (darkest → lightest) ────────────────────────────── */
+  --color-bg-base: #0b0d14;
+  --color-bg-surface: #111422;
+  --color-bg-surface-hover: #181c2e;
+  --color-bg-surface-active: #1f2438;
+  --color-bg-elevated: #252a3e;
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  /* ── Text hierarchy ────────────────────────────────────────────────────── */
+  --color-text-primary: #f0f2f5;
+  --color-text-secondary: #a1a7be;
+  --color-text-muted: #6b7194;
+  --color-text-inverse: #0b0d14;
+
+  /* ── Accent colors (Indigo / Violet) ───────────────────────────────────── */
+  --color-accent: #6366f1;
+  --color-accent-hover: #7577f5;
+  --color-accent-muted: rgba(99, 102, 241, 0.15);
+  --color-accent-soft: rgba(99, 102, 241, 0.25);
+
+  /* ── Status indicators ─────────────────────────────────────────────────── */
+  --color-status-online: #22c55e;
+  --color-status-offline: #6b7194;
+  --color-status-away: #f59e0b;
+  --color-status-busy: #ef4444;
+
+  /* ── Borders ───────────────────────────────────────────────────────────── */
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-border-accent: rgba(99, 102, 241, 0.3);
+
+  /* ── Message bubbles ───────────────────────────────────────────────────── */
+  --color-bubble-sent: #6366f1;
+  --color-bubble-sent-text: #ffffff;
+  --color-bubble-received: #1e2235;
+  --color-bubble-received-text: #f0f2f5;
+
+  /* ── Unread badge ──────────────────────────────────────────────────────── */
+  --color-badge: #6366f1;
+  --color-badge-text: #ffffff;
+
+  /* ── Shadows ───────────────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+
+  /* ── Spacing (sidebar widths) ──────────────────────────────────────────── */
+  --sidebar-width: 360px;
+  --contact-panel-width: 320px;
+
+  /* ── Animation durations ───────────────────────────────────────────────── */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================================
+ * BASE STYLES
+ * ============================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+ * CUSTOM SCROLLBAR — Thin, dark-theme compatible
+ * ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* ============================================================================
+ * ANIMATIONS
+ * ============================================================================ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up var(--duration-normal) ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in var(--duration-slow) cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================================================
+ * GLASSMORPHISM UTILITY
+ * ============================================================================ */
+
+.glass {
+  background: rgba(17, 20, 34, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ============================================================================
+ * FOCUS STYLES — Accessible focus rings
+ * ============================================================================ */
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
